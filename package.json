@@ -1,0 +1,29 @@
+{
+  "name": "basic-testing-frontend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "test": "yarn node --experimental-vm-modules $(yarn bin jest) --runInBand",
+    "test:watch": "yarn node --experimental-vm-modules $(yarn bin jest) --watch",
+    "test:vitest": "vitest run",
+    "start": "vite --host 127.0.0.1",
+    "build": "vite build"
+  },
+  "jest": {
+    "transform": {}
+  },
+  "keywords": [],
+  "author": "Maximilian Schwarzmüller",
+  "license": "ISC",
+  "devDependencies": {
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "@vitest/coverage-v8": "5.1.2",
+    "jest": "^30.5.2",
+    "jsdom": "^31.0.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

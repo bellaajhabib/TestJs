@@ -1,0 +1,10 @@
+node_modules/
+.idea/
+.npm-cache/
+**/.yarn/install-state.gz
+.yarn/cache/
+coverage/
+dist/
+.env*
+!.env.example
+*.log
