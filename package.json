@@ -5,13 +5,22 @@
   "main": "app.js",
   "type": "module",
   "scripts": {
-    "test": "yarn node --experimental-vm-modules $(yarn bin jest) --runInBand",
-    "test:watch": "yarn node --experimental-vm-modules $(yarn bin jest) --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "test:vitest": "vitest run",
+    "test:e2e": "playwright test",
     "start": "vite --host 127.0.0.1",
-    "build": "vite build"
+    "build": "vite build",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:coverage": "vitest run --coverage",
+    "test:all": "yarn test:vitest && yarn test:e2e"
   },
   "jest": {
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/tests/e2e/"
+    ],
     "transform": {}
   },
   "keywords": [],
@@ -20,6 +29,7 @@
   "devDependencies": {
     "@babel/core": "^8.1.9",
     "@babel/preset-env": "^8.1.5",
+    "@playwright/test": "^1.66.1",
     "@vitest/coverage-v8": "5.1.2",
     "jest": "^30.5.2",
     "jsdom": "^31.0.1",

@@ -1,0 +1,78 @@
+// @vitest-environment jsdom
+import React from 'react';
+import { afterEach, expect, it, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Calculator } from './Calculator.jsx';
+
+afterEach(cleanup);
+
+function setup(props = {}) {
+  const user = userEvent.setup();
+  render(<Calculator {...props} />);
+  const first = screen.getByLabelText('First Number');
+  const second = screen.getByLabelText('Second Number');
+  const button = screen.getByRole('button', { name: 'Calculate' });
+  const status = screen.getByRole('status');
+  return { user, first, second, button, status };
+}
+
+it('adds two signed decimals', async () => {
+  const { user, first, second, button, status } = setup();
+  await user.type(first, '-2.5');
+  await user.type(second, '4.0');
+  await user.click(button);
+  expect(status.textContent).toBe('Result: 1.5');
+});
+
+it('recovers after a correction', async () => {
+  const { user, first, second, button, status } = setup();
+  await user.type(first, 'x');
+  await user.type(second, '2');
+  await user.click(button);
+  expect(status.textContent).toBe('Invalid number input.');
+  await user.clear(first);
+  await user.type(first, '3');
+  await user.click(button);
+  expect(status.textContent).toBe('Result: 5');
+});
+
+it('rejects whitespace before calling calculate', async () => {
+  const calculate = vi.fn();
+  const { user, first, second, button, status } = setup({ calculate });
+  await user.type(first, '   ');
+  await user.type(second, '2');
+  await user.click(button);
+  expect(status.textContent).toBe('Invalid input - must not be empty.');
+  expect(calculate).not.toHaveBeenCalled();
+});
+
+it('disables submission until the sum arrives', async () => {
+  const pending = Promise.withResolvers();
+  const calculate = vi.fn(() => pending.promise);
+  const { user, first, second, button, status } = setup({ calculate });
+  await user.type(first, '2');
+  await user.type(second, '3');
+  await user.click(button);
+  expect(calculate).toHaveBeenCalledWith([2, 3]);
+  expect(button.disabled).toBe(true);
+  expect(status.textContent).toBe('Calculating');
+  pending.resolve(5);
+  await screen.findByText('Result: 5');
+  expect(button.disabled).toBe(false);
+});
+
+it('allows a retry after a rejected calculation', async () => {
+  const calculate = vi.fn()
+    .mockRejectedValueOnce(new Error('Offline'))
+    .mockResolvedValueOnce(5);
+  const { user, first, second, button, status } = setup({ calculate });
+  await user.type(first, '2');
+  await user.type(second, '3');
+  await user.click(button);
+  expect(status.textContent).toBe('Offline');
+  expect(button.disabled).toBe(false);
+  await user.click(button);
+  expect(status.textContent).toBe('Result: 5');
+  expect(calculate).toHaveBeenCalledTimes(2);
+});
