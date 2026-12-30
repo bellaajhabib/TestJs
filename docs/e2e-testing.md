@@ -48,11 +48,14 @@ For visible windows, install full Chromium with `yarn playwright install chromiu
 
 | Goal | Command |
 |---|---|
-| Watch the browser execute the test | `yarn test:e2e --headed` |
+| Watch the browser run the test automatically | `yarn test:e2e --headed` |
 | Explore actions and DOM snapshots interactively | `yarn test:e2e --ui` |
 | Serve the UI on a local port for a Windows browser | `yarn test:e2e --ui-host=127.0.0.1 --ui-port=8080` |
 | Step through one case in Inspector | `yarn test:e2e --debug -g "adds two numbers"` |
 | Print Playwright API calls in Bash | `DEBUG=pw:api yarn test:e2e` |
+
+Headed and headless runs close the browser automatically. Use `yarn test:e2e --debug`
+to step through the test in Playwright Inspector.
 
 For the local UI, open [127.0.0.1:8080](http://127.0.0.1:8080). Press Ctrl+C in the terminal to stop it.
 

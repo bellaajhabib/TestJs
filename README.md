@@ -6,6 +6,9 @@ Run `yarn install` and `yarn start` to open the app at the local URL printed by 
 
 ## Testing
 
+Read the [Testing handbook](docs/testing-handbook.md) or [download the PDF](docs/testing-handbook.pdf)
+for individual commands, coverage, debugging and the daily workflow.
+
 | Command | Scope |
 | --- | --- |
 | `yarn test:unit` | Individual functions in `tests/unit/*.test.js` |
